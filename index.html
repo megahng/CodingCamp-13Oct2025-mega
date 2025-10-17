@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List Application</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="flex flex-col items-center min-h-screen bg-gray-100">
+
+  <header class="mt-10">
+    <h1 class="text-3xl font-bold mb-6 text-center">My Todo List</h1>
+  </header>
+
+  <main class="w-full max-w-md">
+
+    <!-- Form Section -->
+    <section class="bg-white shadow-md rounded-2xl p-5 mb-6">
+      <div class="flex flex-col space-y-3">
+        <input type="text" id="todo-input" placeholder="Add a new task..."
+          class="border rounded p-2 focus:outline-none focus:ring focus:ring-blue-300" />
+        <input type="date" id="todo-date"
+          class="border rounded p-2 focus:outline-none focus:ring focus:ring-blue-300" />
+        <button onclick="addTask();" class="bg-blue-500 text-white rounded p-2 hover:bg-blue-600">Add</button>
+      </div>
+    </section>
+
+    <!-- List Section -->
+    <section class="bg-white shadow-md rounded-2xl p-5 mb-4">
+      <h2 class="text-2xl font-semibold mb-3">List of Tasks</h2>
+
+      <div class="overflow-x-auto">
+        <table class="min-w-full border text-sm text-left" id="task-table">
+          <thead class="bg-gray-200">
+            <tr>
+              <th class="border px-3 py-2 w-2/6">Task Name</th>
+              <th class="border px-3 py-2 w-1/6">Date</th>
+              <th class="border px-3 py-2 w-1/6 text-center">Status</th>
+              <th class="border px-3 py-2 w-1/6 text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody id="task-list">
+            <tr>
+              <td colspan="4" class="text-center text-gray-500 py-3">No tasks added yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <section class="flex justify-between items-start">
+      <div class="flex space-x-2 items-center">
+        <select id="filter-type" class="border rounded p-2 text-sm">
+          <option value="">-- Select Filter --</option>
+          <option value="name">Filter by Name (A-Z)</option>
+          <option value="status">Filter by Status</option>
+        </select>
+        <button id="filter-btn" onclick="applyFilter()" class="bg-gray-300 rounded p-2 hover:bg-gray-400 text-sm">
+          Filter
+        </button>
+        <button onclick="resetFilter()" class="bg-yellow-300 rounded p-2 hover:bg-yellow-400 text-sm">
+          Reset
+        </button>
+      </div>
+
+      <div class="flex flex-col items-end space-y-1">
+        <button onclick="deleteAllTasks();" class="bg-red-500 text-white rounded p-2 hover:bg-red-600">
+          Delete All Tasks
+        </button>
+        <p class="text-sm text-gray-500">&copy; 2025 MG Todo List App</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
